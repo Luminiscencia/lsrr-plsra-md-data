@@ -1,0 +1,11 @@
+# Locally extracted copy of the shared CHARMM36 force field.
+*/charmm36-jul2022.ff/
+
+# Raw or derived trajectories and restart files.
+*.trr
+*.xtc
+*.cpt
+md_results.pdb
+
+# Temporary gmx_MMPBSA frame files.
+_GMXMMPBSA_*

@@ -1,0 +1,53 @@
+; Production MD simulation parameters - 100 ps
+title                    = Protein_DNA
+integrator               = md                ; Leap-frog integrator
+dt                       = 0.002             ; 2 fs time step
+nsteps                   = 50000             ; 100 ps total
+
+; Output control (every 2 ps)
+nstxout                  = 1000              ; Coordinates
+nstvout                  = 1000              ; Velocities
+nstenergy                = 1000              ; Energies
+nstlog                   = 1000              ; Log file
+
+; Continuation
+continuation             = yes               ; Continue from NPT
+constraint_algorithm     = lincs
+constraints              = h-bonds
+lincs_iter               = 1
+lincs_order              = 4
+
+; Neighbor searching and cutoffs
+cutoff-scheme            = Verlet
+ns_type                  = grid
+nstlist                  = 20
+rlist                    = 1.2
+vdwtype                  = cutoff
+rvdw                     = 1.2
+rvdw-switch              = 1.0
+vdw-modifier             = force-switch
+coulombtype              = PME
+rcoulomb                 = 1.2
+pme_order                = 4
+fourierspacing           = 0.16
+
+; Temperature coupling (Nose-Hoover)
+tcoupl                   = Nose-Hoover
+tc-grps                  = Protein DNA Water_and_ions
+tau_t                    = 0.5   0.5   0.5
+ref_t                    = 303.15 303.15 303.15
+
+; Pressure coupling (Parrinello-Rahman)
+pcoupl                   = Parrinello-Rahman
+pcoupltype               = isotropic
+tau_p                    = 2.0
+ref_p                    = 1.0
+compressibility          = 4.5e-5
+
+; Periodic boundary conditions
+pbc                      = xyz
+DispCorr                 = EnerPres
+
+; Velocity generation
+gen_vel                  = no                ; Do not generate new velocities
+

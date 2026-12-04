@@ -1,0 +1,47 @@
+; NVT equilibration for tetramer protein + DNA system
+title                    = Protein_DNA
+define                   = -DPOSRES            ; position restraints on protein and DNA
+integrator               = md                  ; molecular dynamics integrator
+nsteps                   = 50000               ; 50000 steps x 0.002 ps = 100 ps total
+dt                       = 0.002               ; 2 fs time step
+
+nstenergy                = 500                 ; energy output frequency (every 1 ps)
+nstxout                  = 500                 ; coordinates output frequency (every 1 ps)
+nstvout                  = 500                 ; velocities output frequency (every 1 ps)
+nstlog                   = 500                 ; log output frequency (every 1 ps)
+
+continuation             = no                  ; start a new run
+constraint_algorithm     = lincs                ; constraint algorithm
+constraints              = h-bonds              ; constrain hydrogen bonds
+lincs_iter               = 1
+lincs_order              = 4
+
+cutoff-scheme            = Verlet
+ns_type                  = grid
+nstlist                  = 20                   ; update neighbor list every 20 steps (40 fs)
+rlist                    = 1.2                  ; neighbor list cutoff (nm)
+vdwtype                  = cutoff
+rvdw                     = 1.2                  ; vdW cutoff (nm)
+rvdw-switch              = 1.0                  ; vdW switching distance (nm)
+vdw-modifier             = force-switch
+
+coulombtype              = PME                  ; Particle Mesh Ewald for electrostatics
+rcoulomb                 = 1.2                  ; electrostatic cutoff (nm)
+pme_order                = 4                    ; spline interpolation order
+fourierspacing           = 0.16                 ; grid spacing for PME
+
+tcoupl                   = V-rescale            ; velocity rescaling thermostat
+tc-grps                  = Protein Non-Protein  ; separate temperature coupling groups
+tau_t                    = 0.1 0.1              ; thermostat time constants (ps)
+ref_t                    = 303.15 303.15        ; target temperatures (K)
+
+pcoupl                   = no                   ; no pressure coupling during NVT
+pbc                      = xyz                  ; periodic boundary conditions in all directions
+
+DispCorr                 = EnerPres             ; dispersion correction for energy and pressure
+
+gen_vel                  = yes                  ; generate initial velocities
+gen_temp                 = 303.15               ; initial temperature for velocity generation
+gen_seed                 = -1                   ; generate a random seed
+
+

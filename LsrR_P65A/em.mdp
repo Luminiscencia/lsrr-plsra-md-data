@@ -1,0 +1,24 @@
+; em.mdp - Energy Minimization for tetramer protein and DNA system
+
+title                    = Energy minimization
+integrator               = steep           ; steepest descent algorithm
+emtol                    = 1000.0          ; stop when max force < 1000 kJ/mol/nm
+emstep                   = 0.01            ; initial step size
+nsteps                   = 50000           ; max number of minimization steps
+
+cutoff-scheme            = verlet          ; neighbor searching scheme
+ns_type                  = grid            ; method to determine neighbor list
+nstlist                  = 20              ; neighbor list update frequency
+rlist                    = 1.2             ; short-range neighborlist cutoff (nm)
+
+vdwtype                  = cutoff          ; van der Waals cutoff scheme
+rvdw                     = 1.2             ; van der Waals cutoff distance (nm)
+rvdw-switch              = 1.0             ; switch function start distance (nm)
+vdw-modifier             = force-switch    ; van der Waals force switching method
+
+coulombtype              = PME             ; Particle Mesh Ewald for long-range electrostatics
+rcoulomb                 = 1.2             ; Coulomb cutoff distance (nm)
+
+pbc                      = xyz             ; periodic boundary conditions in all directions
+DispCorr                 = no              ; no dispersion correction during minimization
+

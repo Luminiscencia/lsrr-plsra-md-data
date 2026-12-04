@@ -1,0 +1,16 @@
+&general
+sys_name="Prot-DNA",
+startframe=10,
+endframe=1000,
+interval=1
+/
+&gb
+igb=5, saltcon=0.150,
+/
+&decomp
+idecomp=2, dec_verbose=3,
+# This will print all residues that are less than 4 À between
+# the receptor and the ligand
+print_res="within 4"
+/
+

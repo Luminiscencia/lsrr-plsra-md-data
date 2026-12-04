@@ -1,0 +1,23 @@
+; ions.mdp - 用于添加离子前的 tpr 文件生成
+; 针对大分子体系（四聚体蛋白+DNA）的能量最小化参数优化
+
+; 模拟类型
+integrator       = steep        ; 使用最陡下降法进行能量最小化
+emtol            = 1000.0       ; 当最大力小于 1000 kJ/mol/nm 时停止
+emstep           = 0.01         ; 最小化步长
+nsteps           = 50000        ; 最大能量最小化步数
+
+; 电子结构与能量处理方式
+cutoff-scheme    = Verlet       ; 推荐用于 GPU 加速的 Verlet 邻居列表
+nstlist          = 20           ; Verlet 下推荐 >= 20（不影响精度，仅影响效率）
+ns_type          = grid         ; 网格搜索提高效率
+coulombtype      = PME          ; 粒子网格 Ewald 方法，适合蛋白-DNA
+rcoulomb         = 1.2          ; 静电作用截断半径（增强精度）
+rvdw             = 1.2          ; 范德华作用截断半径（增强精度）
+
+; 边界条件设置
+pbc              = xyz          ; 在所有方向使用周期性边界条件
+
+; 其它（通常由默认控制）
+constraints      = none         ; 不约束键长（能量最小化阶段）
+
